@@ -1,0 +1,19 @@
+# header interface for the geometry module
+namespace geometry
+
+struct Point {
+    x: i32,
+    y: i32
+}
+
+enum Shape {
+    Circle(f32),
+    Square(f32),
+    Point
+}
+
+fn distance(a: Point, b: Point) -> f32
+fn describe(shape: Shape) -> dynStr
+fn make_list() -> array
+fn lookup(key: dynStr) -> map
+fn anything() -> any

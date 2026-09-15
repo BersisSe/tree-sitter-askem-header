@@ -1,0 +1,17 @@
+{
+  "grammars": [
+    {
+      "name": "askem_header",
+      "camelcase": "AskemHeader",
+      "scope": "source.askem_header",
+      "path": ".",
+      "file-types": ["askemh"],
+      "highlights": "queries/highlights.scm"
+    }
+  ],
+  "metadata": {
+    "version": "0.1.0",
+    "license": "MIT",
+    "description": "Tree-sitter grammar for Askem Header files"
+  }
+}
