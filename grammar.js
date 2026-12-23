@@ -8,11 +8,12 @@
  * literals -- just namespace/struct/enum/fn signatures and types.
  *
  *   - line comments: #...
- *   - namespace <name>
+ *   - namespace <name> { ... }, with @annotations and optional `;`
  *   - struct <name> { field: type, ... }
  *   - enum <name> { Variant, Variant(type, ...), ... }
  *   - fn <name>(param: type, ...) -> type
- *   - types: i32 f32 bool dynStr nil array map any, plus user types
+ *   - types: i32 u32 u8 u16 i8 i16 f32 bool str &str nil array map any,
+ *     plus user types
  *   - punctuation: -> : , { } ( )
  */
 
@@ -28,18 +29,36 @@ module.exports = grammar({
 
     _item: ($) =>
       choice(
+        $.annotation,
         $.namespace_declaration,
         $.struct_declaration,
         $.enum_declaration,
-        $.function_declaration,
-        $.comment
+        $.function_declaration
       ),
+
+    // @target("desktop")
+    annotation: ($) =>
+      seq(
+        "@",
+        field("name", $.identifier),
+        optional(seq("(", sep(",", choice($.string, $.identifier)), ")"))
+      ),
+
+    string: (_) => /"[^"]*"/,
 
     comment: (_) => token(seq("#", /.*/)),
 
-    // namespace <name>
+    // namespace <name> { ... }
     namespace_declaration: ($) =>
-      seq("namespace", field("name", $.identifier)),
+      prec.right(
+        seq(
+          "namespace",
+          field("name", $.identifier),
+          optional(field("body", $.namespace_body))
+        )
+      ),
+
+    namespace_body: ($) => seq("{", repeat($._item), "}"),
 
     // struct <name> { field: type, ... }
     struct_declaration: ($) =>
@@ -72,13 +91,16 @@ module.exports = grammar({
         optional(seq("(", sep(",", $._type), ")"))
       ),
 
-    // fn <name>(param: type, ...) -> type
+    // fn <name>(param: type, ...) -> type;
     function_declaration: ($) =>
-      seq(
-        "fn",
-        field("name", $.identifier),
-        field("parameters", $.parameter_list),
-        optional(seq("->", field("return_type", $._type)))
+      prec.right(
+        seq(
+          "fn",
+          field("name", $.identifier),
+          field("parameters", $.parameter_list),
+          optional(seq("->", field("return_type", $._type))),
+          optional(";")
+        )
       ),
 
     parameter_list: ($) => seq("(", sep(",", $.parameter), optional(","), ")"),
@@ -91,7 +113,10 @@ module.exports = grammar({
       choice($.primitive_type, $.generic_type, $.identifier),
 
     primitive_type: (_) =>
-      choice("i32", "f32", "bool", "str", "array", "map", "any", "dynStr", "nil"),
+      choice(
+        "i32", "u32", "u8", "u16", "i8", "i16",
+        "f32", "bool", "str", "&str", "array", "map", "any", "nil"
+      ),
 
     // array/map are shown as bare type keywords in the TextMate grammar;
     // model them as an optional generic parameter list, e.g. array<i32>,

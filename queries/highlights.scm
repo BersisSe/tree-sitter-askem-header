@@ -17,6 +17,10 @@
   "fn"
 ] @keyword
 
+(annotation "@" @attribute)
+(annotation name: (identifier) @attribute)
+(string) @string
+
 ; --- Declarations ---------------------------------------------------------
 (namespace_declaration name: (identifier) @namespace)
 
@@ -41,7 +45,7 @@
 ; --- Punctuation ---------------------------------------------------------------
 "->" @operator
 [ "(" ")" "{" "}" ] @punctuation.bracket
-[ "," ] @punctuation.delimiter
+[ "," ";" ] @punctuation.delimiter
 [ ":" ] @punctuation.delimiter
 "<" @punctuation.bracket
 ">" @punctuation.bracket

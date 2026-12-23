@@ -1,5 +1,35 @@
 [
   {
+    "type": "annotation",
+    "named": true,
+    "fields": {
+      "name": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "identifier",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "identifier",
+          "named": true
+        },
+        {
+          "type": "string",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
     "type": "enum_body",
     "named": true,
     "fields": {},
@@ -191,9 +221,50 @@
     }
   },
   {
+    "type": "namespace_body",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "annotation",
+          "named": true
+        },
+        {
+          "type": "enum_declaration",
+          "named": true
+        },
+        {
+          "type": "function_declaration",
+          "named": true
+        },
+        {
+          "type": "namespace_declaration",
+          "named": true
+        },
+        {
+          "type": "struct_declaration",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
     "type": "namespace_declaration",
     "named": true,
     "fields": {
+      "body": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "namespace_body",
+            "named": true
+          }
+        ]
+      },
       "name": {
         "multiple": false,
         "required": true,
@@ -270,7 +341,7 @@
       "required": false,
       "types": [
         {
-          "type": "comment",
+          "type": "annotation",
           "named": true
         },
         {
@@ -334,6 +405,10 @@
     }
   },
   {
+    "type": "&str",
+    "named": false
+  },
+  {
     "type": "(",
     "named": false
   },
@@ -354,11 +429,19 @@
     "named": false
   },
   {
+    "type": ";",
+    "named": false
+  },
+  {
     "type": "<",
     "named": false
   },
   {
     "type": ">",
+    "named": false
+  },
+  {
+    "type": "@",
     "named": false
   },
   {
@@ -378,10 +461,6 @@
     "named": true
   },
   {
-    "type": "dynStr",
-    "named": false
-  },
-  {
     "type": "enum",
     "named": false
   },
@@ -394,7 +473,15 @@
     "named": false
   },
   {
+    "type": "i16",
+    "named": false
+  },
+  {
     "type": "i32",
+    "named": false
+  },
+  {
+    "type": "i8",
     "named": false
   },
   {
@@ -418,7 +505,23 @@
     "named": false
   },
   {
+    "type": "string",
+    "named": true
+  },
+  {
     "type": "struct",
+    "named": false
+  },
+  {
+    "type": "u16",
+    "named": false
+  },
+  {
+    "type": "u32",
+    "named": false
+  },
+  {
+    "type": "u8",
     "named": false
   },
   {
